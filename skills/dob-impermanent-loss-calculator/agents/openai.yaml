@@ -1,0 +1,6 @@
+interface:
+  display_name: "DOB Impermanent Loss Calculator"
+  short_description: "Static impermanent loss calculator for 50/50 constant-product LP positions."
+  default_prompt: "Use DOB Impermanent Loss Calculator by Ben Ison"
+policy:
+  allow_implicit_invocation: true

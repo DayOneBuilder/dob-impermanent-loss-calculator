@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Impermanent Loss Calculator</title>
+    <meta
+      name="description"
+      content="Free browser calculator for 50/50 constant-product LP positions. Compare hold vs LP value, add fee income, and see impermanent loss clearly."
+    />
+    <link rel="stylesheet" href="./calculator.css" />
+    <script defer src="./calculator.js"></script>
+  </head>
+  <body class="standalone-app">
+    <main class="shell">
+      <section class="panel">
+        <div class="hero">
+          <p class="eyebrow">DayOneBuilder free core</p>
+          <h1>Impermanent Loss Calculator</h1>
+          <p class="lede">
+            Check a 50/50 LP position before you hand-wave the damage away. This compares simple hold against a constant-product pool, then lets you add the fee income you actually expect.
+          </p>
+          <div class="inline-links">
+            <a href="https://dayonebuilder.online/products/impermanent-loss-calculator/">Product page</a>
+            <a href="https://checkout.dayonebuilder.online/donate/impermanent-loss-calculator">Support future updates</a>
+          </div>
+        </div>
+
+        <section class="calculator-section">
+          <div class="section-heading">
+            <h2>Run the numbers</h2>
+            <p>Assumes token A and token B start at a 50/50 value split inside a plain `x*y=k` pool.</p>
+          </div>
+
+          <div class="calculator-shell">
+            <div class="calc-grid">
+              <label class="field">
+                <span>Initial capital</span>
+                <input id="capitalInput" type="number" min="0" step="0.01" value="10000" />
+                <small>Quoted in dollars or the quote token you care about.</small>
+              </label>
+
+              <label class="field">
+                <span>Price move input</span>
+                <select id="modeSelect">
+                  <option value="percent">Percent change</option>
+                  <option value="ratio">Final price ratio</option>
+                </select>
+                <small>Percent change and ratio both describe token A vs token B.</small>
+              </label>
+
+              <label class="field" id="percentField">
+                <span>Token A price change</span>
+                <input id="percentInput" type="number" step="0.01" value="100" />
+                <small>`100` means token A doubled. `-50` means it was cut in half.</small>
+              </label>
+
+              <label class="field is-hidden" id="ratioField">
+                <span>Final price ratio</span>
+                <input id="ratioInput" type="number" min="0.0001" step="0.0001" value="2" />
+                <small>`2` means token A ends at 2x its starting price relative to token B.</small>
+              </label>
+
+              <label class="field">
+                <span>Fee and incentive income</span>
+                <input id="feeInput" type="number" step="0.01" value="0" />
+                <small>Optional manual offset in dollars.</small>
+              </label>
+            </div>
+
+            <div class="example-row">
+              <button class="example-chip" type="button" data-mode="percent" data-value="-50">-50%</button>
+              <button class="example-chip" type="button" data-mode="percent" data-value="25">+25%</button>
+              <button class="example-chip" type="button" data-mode="percent" data-value="100">+100%</button>
+              <button class="example-chip" type="button" data-mode="ratio" data-value="0.5">0.50x</button>
+              <button class="example-chip" type="button" data-mode="ratio" data-value="2">2.00x</button>
+              <button class="example-chip" type="button" data-mode="ratio" data-value="4">4.00x</button>
+            </div>
+
+            <div class="ratio-preview" id="ratioPreview"></div>
+
+            <div class="results-grid">
+              <article class="stat">
+                <span class="stat-label">Hold value</span>
+                <strong class="stat-value" id="holdValue">$0.00</strong>
+                <span class="stat-note">Spot exposure held outside the LP.</span>
+              </article>
+              <article class="stat">
+                <span class="stat-label">LP value before fees</span>
+                <strong class="stat-value" id="lpBeforeFees">$0.00</strong>
+                <span class="stat-note">Pure pool value after rebalancing.</span>
+              </article>
+              <article class="stat">
+                <span class="stat-label">LP value after fees</span>
+                <strong class="stat-value" id="lpAfterFees">$0.00</strong>
+                <span class="stat-note">Pool value plus your manual fee offset.</span>
+              </article>
+              <article class="stat">
+                <span class="stat-label">Impermanent loss</span>
+                <strong class="stat-value" id="ilPercent">0.00%</strong>
+                <span class="stat-note" id="ilDollar">$0.00 behind hold</span>
+              </article>
+              <article class="stat">
+                <span class="stat-label">Net vs hold after fees</span>
+                <strong class="stat-value" id="netVsHold">$0.00</strong>
+                <span class="stat-note">Positive means fees fully covered the gap.</span>
+              </article>
+              <article class="stat">
+                <span class="stat-label">Fees needed to break even</span>
+                <strong class="stat-value" id="breakevenFees">$0.00</strong>
+                <span class="stat-note">This is the gap between hold and LP before fees.</span>
+              </article>
+            </div>
+
+            <div class="summary" id="explanation"></div>
+
+            <div class="assumptions">
+              <p><strong>Scope:</strong> 50/50 constant-product only. No concentrated liquidity, range exits, compounding, gas, or tax treatment.</p>
+              <p class="formula-line">Formula: IL% = 1 - (2 * sqrt(r) / (1 + r))</p>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "dob-impermanent-loss-calculator",
+  "description": "Static impermanent loss calculator for 50/50 constant-product LP positions.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Ben Ison",
+    "email": "ben@dayonebuilder.online"
+  },
+  "homepage": "https://dayonebuilder.online/products/impermanent-loss-calculator/",
+  "repository": "https://github.com/DayOneBuilder/dob-impermanent-loss-calculator",
+  "license": "MIT"
+}
